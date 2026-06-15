@@ -445,9 +445,14 @@
   /* ── OUTCOMES ── */
   .outcomes-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 2px;
     margin-top: 48px;
+  }
+
+  .outcomes-grid .outcome-item:nth-child(4),
+  .outcomes-grid .outcome-item:nth-child(5) {
+    grid-column: span 1;
   }
 
   .outcome-item {
@@ -772,6 +777,11 @@
         <span class="stat-number" style="color:var(--rust);">≥ 35</span>
         <p>For a mental health product, NPS ≥ 35 is not a satisfaction score. It is a measure of emotional trust.</p>
       </div>
+      <div class="outcome-item reveal">
+        <div class="outcome-label">Crisis Flow Completion Rate</div>
+        <span class="stat-number" style="color:var(--rust);">≥ 70%</span>
+        <p>An incomplete crisis flow may mean the intervention is not working, or the user is too distressed to continue. Both matter.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -782,7 +792,7 @@
   <h2>Simplicity in the interface requires the most complexity in the spec.</h2>
   <p>Designing a one-tap experience meant specifying every condition, edge case, and failure state in advance. The simpler the product feels, the harder the PM work behind it.</p>
   <p>Safety constraints are also a product advantage. Embedding the Mental Health Consultant veto into every relevant process DoD, Go/No-Go, experimentation created a product that could be trusted. And trust is the entire value proposition.</p>
-  <p>The Berlin research was the strategic anchor throughout. Every prioritisation call came back to what people said in those three interviews. Primary research does not just inform the product. It gives it a spine.</p>
+  <p>The Berlin research was the strategic anchor throughout. Every prioritisation call came back to what people said in those interviews. Primary research does not just inform the product. It gives it a spine.</p>
 </section>
 
 <!-- ── CLOSING ───────────────────────────────────────────── -->
