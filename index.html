@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anxie Case Study</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink:      #1A1410;
+    --warm:     #F2EDE3;
+    --rust:     #C4819A;
+    --rust-light: #F2E0E6;
+    --sand:     #EAE3D6;
+    --mid:      #6B5E4E;
+    --white:    #FDFAF6;
+    --dark:     #181210;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--dark);
+    color: var(--warm);
+    padding: 100px 48px 80px;
+    min-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(44px, 7vw, 96px);
+    font-weight: 400;
+    line-height: 1.04;
+    max-width: 820px;
+    margin-bottom: 36px;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rust);
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: #B5A898;
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 56px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 48px;
+    flex-wrap: wrap;
+    border-top: 1px solid #2E2720;
+    padding-top: 32px;
+  }
+
+  .hero-meta-item span {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: #6B5E4E;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .hero-meta-item strong {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--warm);
+  }
+
+  /* ── STATS BAND ── */
+  .stats-band {
+    background: var(--rust);
+    padding: 64px 48px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background-color: var(--rust);
+  }
+
+  .stat {
+    background: var(--rust);
+    padding: 0 32px;
+    border-left: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .stat:first-child { border-left: none; padding-left: 0; }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 6vw, 80px);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.5;
+    max-width: 180px;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    padding: 96px 48px;
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 52px);
+    font-weight: 400;
+    line-height: 1.12;
+    max-width: 640px;
+    margin-bottom: 28px;
+  }
+
+  .section p {
+    font-size: 17px;
+    color: #3D352C;
+    max-width: 600px;
+    line-height: 1.75;
+    margin-bottom: 18px;
+  }
+
+  /* ── DARK SECTION ── */
+  .section-dark {
+    background: var(--dark);
+    color: var(--warm);
+    padding: 96px 48px;
+  }
+
+  .section-dark-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+
+  .section-dark .section-eyebrow { color: var(--rust); }
+
+  .section-dark h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(30px, 4vw, 52px);
+    font-weight: 400;
+    line-height: 1.12;
+    max-width: 640px;
+    margin-bottom: 28px;
+    color: var(--warm);
+  }
+
+  .section-dark p {
+    font-size: 17px;
+    color: #A89880;
+    max-width: 600px;
+    line-height: 1.75;
+    margin-bottom: 18px;
+  }
+
+  /* ── SAND SECTION ── */
+  .section-sand {
+    background: var(--sand);
+    padding: 96px 48px;
+  }
+
+  .section-sand-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    background: var(--dark);
+    padding: 80px 48px;
+  }
+
+  .pull-quote-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .pull-quote blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(24px, 3.5vw, 42px);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--warm);
+    line-height: 1.35;
+    margin-bottom: 24px;
+  }
+
+  .pull-quote cite {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--rust);
+    text-transform: uppercase;
+    font-style: normal;
+  }
+
+  /* ── PERSONAS GRID ── */
+  .personas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 48px;
+  }
+
+  .persona {
+    background: var(--white);
+    padding: 40px 32px;
+    border: 1px solid #DDD5C8;
+  }
+
+  .persona-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .persona-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .persona p {
+    font-size: 15px;
+    color: var(--mid);
+    line-height: 1.7;
+    max-width: 100%;
+    margin-bottom: 0;
+  }
+
+  /* ── TWO-COL ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: start;
+    margin-top: 48px;
+  }
+
+  .two-col-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .two-col h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 400;
+    margin-bottom: 16px;
+  }
+
+  .two-col p {
+    max-width: 100%;
+  }
+
+  /* ── WIREFRAME STRIP ── */
+  .wireframe-strip {
+    background: #2C2416;
+    padding: 80px 48px;
+    overflow: hidden;
+  }
+
+  .wireframe-strip-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+
+  .screen-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .screen-box {
+    background: #F5F0E8;
+    border-radius: 12px;
+    aspect-ratio: 9/16;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .screen-box-label {
+    position: absolute;
+    bottom: 12px;
+    left: 0; right: 0;
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    color: #8B7355;
+    letter-spacing: 0.1em;
+  }
+
+  .screen-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    color: #C4B89A;
+    font-weight: 700;
+  }
+
+  /* screen inner sketches */
+  .screen-splash { }
+  .screen-circle {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    border: 2px solid #2C2416;
+    margin-bottom: 8px;
+  }
+  .screen-line {
+    height: 2px;
+    background: #C4B89A;
+    border-radius: 1px;
+    margin-bottom: 6px;
+  }
+  .screen-btn {
+    width: 100%;
+    height: 20px;
+    background: #D4CCB8;
+    border-radius: 3px;
+    margin-top: 8px;
+  }
+
+  /* ── FLOW STEPS ── */
+  .flow-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 48px;
+  }
+
+  .flow-step {
+    padding: 40px 32px;
+    background: var(--white);
+    border: 1px solid #DDD5C8;
+    position: relative;
+  }
+
+  .flow-step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 700;
+    color: var(--rust-light);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  .flow-step h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    margin-bottom: 12px;
+  }
+
+  .flow-step p {
+    font-size: 15px;
+    color: var(--mid);
+    max-width: 100%;
+    margin-bottom: 0;
+  }
+
+  /* ── CONSTRAINT BOX ── */
+  .constraint-box {
+    background: var(--rust);
+    color: #fff;
+    padding: 56px 48px;
+    margin-top: 64px;
+  }
+
+  .constraint-box-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .constraint-box .section-eyebrow {
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 16px;
+  }
+
+  .constraint-box p {
+    font-size: 20px;
+    color: #fff;
+    line-height: 1.6;
+    max-width: 100%;
+    margin-bottom: 0;
+  }
+
+  /* ── OUTCOMES ── */
+  .outcomes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    margin-top: 48px;
+  }
+
+  .outcome-item {
+    padding: 40px 32px;
+    background: var(--dark);
+    border: 1px solid #2E2720;
+  }
+
+  .outcome-item .stat-number {
+    font-size: 48px;
+    margin-bottom: 8px;
+  }
+
+  .outcome-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .outcome-item p {
+    font-size: 14px;
+    color: #7A6E64;
+    max-width: 100%;
+    margin-bottom: 0;
+    line-height: 1.6;
+  }
+
+  /* ── CLOSING ── */
+  .closing {
+    background: var(--warm);
+    padding: 120px 48px;
+    text-align: center;
+  }
+
+  .closing h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 64px);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--dark);
+    max-width: 700px;
+    margin: 0 auto 24px;
+    line-height: 1.2;
+  }
+
+  .closing p {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--rust);
+    text-transform: uppercase;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    padding: 40px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer span {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: #4A3E34;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── DIVIDER ── */
+  .rule {
+    border: none;
+    border-top: 1px solid #DDD5C8;
+    margin: 0;
+  }
+
+  .rule-dark {
+    border: none;
+    border-top: 1px solid #2E2720;
+    margin: 0;
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  @media (max-width: 768px) {
+    .hero, .section, .section-dark, .section-sand, .pull-quote, .wireframe-strip, .closing { padding: 64px 24px; }
+    .stats-band { grid-template-columns: 1fr; gap: 32px; padding: 48px 24px; }
+    .stat { border-left: none; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 24px; padding-left: 0; }
+    .stat:first-child { border-top: none; padding-top: 0; }
+    .personas, .flow-steps, .outcomes-grid { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; gap: 40px; }
+    .screen-grid { grid-template-columns: repeat(3, 1fr); }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-eyebrow">Case Study &nbsp;·&nbsp; Neue Fische PM Capstone &nbsp;·&nbsp; 2026</div>
+  <h1>One tap.<br><em>No decisions.</em><br>Just support.</h1>
+  <p class="hero-sub">Anxie is a mobile crisis support app built on a single principle: configure your support when you're calm, so a single tap is all it takes when you're not.</p>
+  <div class="hero-meta">
+    <div class="hero-meta-item"><span>PM</span><strong>Vivian Thompson</strong></div>
+    <div class="hero-meta-item"><span>Product</span><strong>Anxie</strong></div>
+    <div class="hero-meta-item"><span>Platform</span><strong>iOS & Android</strong></div>
+    <div class="hero-meta-item"><span>Category</span><strong>Mental health / crisis support</strong></div>
+    
+  </div>
+</section>
+
+<!-- ── STATS ────────────────────────────────────────────── -->
+<div class="stats-band">
+  <div class="stat reveal">
+    <span class="stat-number">284M</span>
+    <p class="stat-label">people worldwide living with anxiety disorders</p>
+  </div>
+  <div class="stat reveal reveal-delay-1">
+    <span class="stat-number">73%</span>
+    <p class="stat-label">of users find existing apps unhelpful during an acute episode</p>
+  </div>
+  <div class="stat reveal reveal-delay-2">
+    <span class="stat-number">89%</span>
+    <p class="stat-label">wanted a solution requiring zero decisions in the moment of crisis</p>
+  </div>
+</div>
+
+<!-- ── THE PROBLEM ──────────────────────────────────────── -->
+<section class="section reveal">
+  <div class="section-eyebrow">The challenge</div>
+  <h2>Anxiety hits when you can't think. Existing tools demand exactly that.</h2>
+  <p>Most mental wellness apps are designed for calm moments. They require navigation, choices, and focus the precise resources that disappear during an acute anxiety episode.</p>
+  <p>Research conducted in Berlin in early 2026 made this visible. Eight qualitative interviews and a survey of 47 people revealed the same gap: users knew what helped them. They just couldn't access it when they needed it most.</p>
+</section>
+
+<hr class="rule">
+
+<!-- ── PULL QUOTE ───────────────────────────────────────── -->
+<div class="pull-quote">
+  <div class="pull-quote-inner reveal">
+    <blockquote>"I know what helps me. I just can't think of it when I need it most."</blockquote>
+    <cite>Berlin interview participant, 2026</cite>
+  </div>
+</div>
+
+<!-- ── PERSONAS ─────────────────────────────────────────── -->
+<section class="section-sand">
+  <div class="section-sand-inner">
+    <div class="section-eyebrow reveal">Who we designed for</div>
+    <h2 class="reveal" style="font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,52px);font-weight:400;line-height:1.12;max-width:640px;margin-bottom:28px;">Three people. One shared moment of need.</h2>
+    <div class="personas">
+      <div class="persona reveal">
+        <div class="persona-name">Emma</div>
+        <div class="persona-title">Performance anxiety · 28</div>
+        <p>Anxiety spikes before client presentations. Uses an older phone. The button has to be within reach in under three seconds or it's useless.</p>
+      </div>
+      <div class="persona reveal reveal-delay-1">
+        <div class="persona-name">Daniel</div>
+        <div class="persona-title">Social anxiety · 35</div>
+        <p>Often in public when episodes hit. Audio is not an option. Silent mode visuals and vibration only is not a nice-to-have. It's why he would use the app at all.</p>
+      </div>
+      <div class="persona reveal reveal-delay-2">
+        <div class="persona-name">Sofia</div>
+        <div class="persona-title">Generalised anxiety · 42</div>
+        <p>Episodes happen at 3am, often with no connectivity. The app must work offline, every time. She also wants to be able to alert a trusted contact if things escalate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── THE APPROACH ─────────────────────────────────────── -->
+<section class="section reveal">
+  <div class="section-eyebrow">The approach</div>
+  <h2>Separate the hard part from the hard moment.</h2>
+  <p>All complexity lives in setup, done in advance during a calm state. The crisis path removes everything except one tap.</p>
+  <div class="two-col">
+    <div>
+      <div class="two-col-label">Setup flow · Screens 01–09</div>
+      <h3>Configure everything while calm.</h3>
+      <p>Users select their triggers, calming stimuli, preferred tone, silent mode, and an optional emergency contact. All of it done once, at their own pace.</p>
+    </div>
+    <div>
+      <div class="two-col-label">Crisis flow · Screens 10–14</div>
+      <h3>One tap. Everything activates.</h3>
+      <p>The home screen is a single large button. Breathing animation, audio, grounding phrases everything the user configured starts immediately. No navigation. No decisions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── WIREFRAME STRIP ──────────────────────────────────── -->
+<div class="wireframe-strip reveal">
+  <div class="wireframe-strip-inner">
+    <div class="section-eyebrow" style="color:var(--rust);">14 screens · Low-fidelity wireframes</div>
+    <p style="color:#8B7355;font-size:15px;margin-top:12px;max-width:500px;">Hand-drawn aesthetic. Structure and flow over polish intentionally, because in a crisis, clarity is the design.</p>
+    <div class="screen-grid">
+      <!-- screen sketches using CSS -->
+      <div class="screen-box">
+        <div style="font-family:'Space Mono',monospace;font-size:9px;color:#8B7355;text-align:center;margin-bottom:8px;">ANXIE</div>
+        <div class="screen-circle"></div>
+        <div class="screen-line" style="width:60%;"></div>
+        <div class="screen-line" style="width:80%;"></div>
+        <div class="screen-btn"></div>
+        <div class="screen-box-label">01 · Splash</div>
+      </div>
+      <div class="screen-box">
+        <div class="screen-line" style="width:30%;height:3px;background:#C4819A;margin-bottom:16px;"></div>
+        <div class="screen-line" style="width:90%;"></div>
+        <div class="screen-line" style="width:70%;"></div>
+        <div class="screen-line" style="width:80%;"></div>
+        <div class="screen-btn"></div>
+        <div class="screen-box-label">04 · Triggers</div>
+      </div>
+      <div class="screen-box">
+        <div class="screen-line" style="width:30%;height:3px;background:#C4819A;margin-bottom:16px;"></div>
+        <div style="width:100%;">
+          <div style="height:24px;border:1.5px solid #2C2416;border-radius:3px;margin-bottom:6px;display:flex;align-items:center;padding:0 8px;"><div style="width:10px;height:10px;border:1.5px solid #2C2416;border-radius:2px;"></div></div>
+          <div style="height:24px;border:1.5px solid #2C2416;border-radius:3px;margin-bottom:6px;display:flex;align-items:center;padding:0 8px;background:#D4CCB8;"><div style="width:10px;height:10px;border:1.5px solid #2C2416;border-radius:2px;background:#2C2416;"></div></div>
+          <div style="height:24px;border:1.5px solid #2C2416;border-radius:3px;margin-bottom:6px;"></div>
+        </div>
+        <div class="screen-btn"></div>
+        <div class="screen-box-label">05 · Stimuli</div>
+      </div>
+      <div class="screen-box">
+        <!-- home screen big circle -->
+        <div style="font-family:'Space Mono',monospace;font-size:7px;color:#8B7355;letter-spacing:0.1em;margin-bottom:12px;">ANXIE</div>
+        <div style="width:72px;height:72px;border-radius:50%;border:2.5px solid #2C2416;background:#EDE8DC;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;">
+          <div style="font-family:'Space Mono',monospace;font-size:7px;color:#2C2416;text-align:center;line-height:1.3;">I need<br>help now</div>
+        </div>
+        <div class="screen-box-label">10 · Home</div>
+      </div>
+      <div class="screen-box">
+        <!-- intervention screen -->
+        <div style="font-family:'Space Mono',monospace;font-size:7px;color:#8B7355;letter-spacing:0.1em;margin-bottom:8px;">SUPPORT ACTIVE</div>
+        <div class="screen-circle" style="width:56px;height:56px;border-style:dashed;margin-bottom:6px;"></div>
+        <div style="font-family:'Space Mono',monospace;font-size:7px;color:#8B7355;margin-bottom:8px;">Breathe in...</div>
+        <div style="width:100%;height:4px;background:#EDE8DC;border-radius:2px;overflow:hidden;"><div style="width:40%;height:100%;background:#2C2416;"></div></div>
+        <div class="screen-box-label">11 · Intervention</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── SAFETY CONSTRAINT ─────────────────────────────────── -->
+<div class="constraint-box reveal">
+  <div class="constraint-box-inner">
+    <div class="section-eyebrow">Zero-tolerance rule</div>
+    <p>No experiment, A/B test, or code change affecting Screens 10–14 ships without prior Mental Health Consultant sign-off in writing. This is not a process step. It is a product value embedded in the Definition of Done, the Go/No-Go checklist, and the experimentation framework.</p>
+  </div>
+</div>
+
+<!-- ── HOW IT WAS BUILT ──────────────────────────────────── -->
+<section class="section-dark">
+  <div class="section-dark-inner">
+    <div class="section-eyebrow reveal">How it was built</div>
+    <h2 class="reveal">0 to launch-ready in 12 weeks.</h2>
+    <div class="flow-steps">
+      <div class="flow-step reveal">
+        <div class="flow-step-num">01</div>
+        <h3>Discover</h3>
+        <p>Qualitative interviews in Berlin, quantitative survey (n=47), competitive analysis. Every scope decision traces back to this data.</p>
+      </div>
+      <div class="flow-step reveal reveal-delay-1">
+        <div class="flow-step-num">02</div>
+        <h3>Define</h3>
+        <p>3 personas, journey map, story map, 13 user stories across 3 priority tiers, 3 epics. Plus a full team collaboration framework with DoR, DoD, and sprint ceremonies.</p>
+      </div>
+      <div class="flow-step reveal reveal-delay-2">
+        <div class="flow-step-num">03</div>
+        <h3>Design & specify</h3>
+        <p>14 low-fidelity wireframes. Usability testing. 5 KPIs with formulas and data sources. 3 experiments. A release plan, post-launch plan, and lean PRD. 37 deliverables total.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── KPI OUTCOMES ──────────────────────────────────────── -->
+<section class="section-sand">
+  <div class="section-sand-inner">
+    <div class="section-eyebrow reveal">Measuring what matters</div>
+    <h2 class="reveal" style="font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,52px);font-weight:400;line-height:1.12;max-width:640px;margin-bottom:28px;">Five KPIs. Each one tied to a moment that matters.</h2>
+    <div class="outcomes-grid">
+      <div class="outcome-item reveal">
+        <div class="outcome-label">Setup Completion Rate</div>
+        <span class="stat-number" style="color:var(--rust);">≥ 60%</span>
+        <p>If users don't complete setup, no crisis support is ever available. This is the product's foundation.</p>
+      </div>
+      <div class="outcome-item reveal reveal-delay-1">
+        <div class="outcome-label">Crisis Button Response Time</div>
+        <span class="stat-number" style="color:var(--rust);">&lt; 2s</span>
+        <p>A technical SLA tied directly to the product promise. Failing this is failing Emma at the moment she needs the app most.</p>
+      </div>
+      <div class="outcome-item reveal reveal-delay-2">
+        <div class="outcome-label">7-Day Retention (Post-Crisis)</div>
+        <span class="stat-number" style="color:var(--rust);">≥ 40%</span>
+        <p>Users who return after a crisis signal genuine trust. The product helped and they believe it will help again.</p>
+      </div>
+      <div class="outcome-item reveal reveal-delay-3">
+        <div class="outcome-label">NPS (Post-Session)</div>
+        <span class="stat-number" style="color:var(--rust);">≥ 35</span>
+        <p>For a mental health product, NPS ≥ 35 is not a satisfaction score. It is a measure of emotional trust.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LEARNINGS ─────────────────────────────────────────── -->
+<section class="section reveal">
+  <div class="section-eyebrow">What I learned</div>
+  <h2>Simplicity in the interface requires the most complexity in the spec.</h2>
+  <p>Designing a one-tap experience meant specifying every condition, edge case, and failure state in advance. The simpler the product feels, the harder the PM work behind it.</p>
+  <p>Safety constraints are also a product advantage. Embedding the Mental Health Consultant veto into every relevant process DoD, Go/No-Go, experimentation created a product that could be trusted. And trust is the entire value proposition.</p>
+  <p>The Berlin research was the strategic anchor throughout. Every prioritisation call came back to what people said in those eight interviews. Primary research does not just inform the product. It gives it a spine.</p>
+</section>
+
+<!-- ── CLOSING ───────────────────────────────────────────── -->
+<div class="closing reveal">
+  <h2>"You got through it. That took strength."</h2>
+  <p>Anxie · Screen 14 &nbsp;·&nbsp; Done</p>
+</div>
+
+<!-- ── FOOTER ────────────────────────────────────────────── -->
+<footer>
+  <span>Anxie · PM Capstone · Vivian Thompson · May 2026</span>
+  <span>Neue Fische Product Management Program</span>
+</footer>
+
+<script>
+  // ── 1. SCROLL REVEAL ──────────────────────────────────────
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // ── 2. COUNTER ANIMATION for stat-number elements ─────────
+  function animateCounter(el) {
+    const raw = el.textContent.trim();
+    // parse prefix/suffix and numeric value
+    const match = raw.match(/^([^0-9]*)([0-9]+(?:\.[0-9]+)?)([^0-9]*)$/);
+    if (!match) return;
+    const prefix = match[1];
+    const target = parseFloat(match[2]);
+    const suffix = match[3];
+    const duration = 1600;
+    const start = performance.now();
+    function step(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      // ease out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = Math.round(eased * target);
+      el.textContent = prefix + current + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = prefix + target + suffix; // restore original
+    }
+    requestAnimationFrame(step);
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && !entry.target.dataset.counted) {
+        entry.target.dataset.counted = 'true';
+        animateCounter(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  // target stat-numbers in the red band and KPI section
+  document.querySelectorAll('.stats-band .stat-number, .outcomes-grid .stat-number').forEach(el => {
+    counterObserver.observe(el);
+  });
+
+  // ── 3. BREATHING CIRCLE in hero ───────────────────────────
+  // inject a subtle ambient circle behind the hero text
+  const hero = document.querySelector('.hero');
+  const breathe = document.createElement('div');
+  breathe.style.cssText = `
+    position: absolute;
+    bottom: -120px; right: -120px;
+    width: 480px; height: 480px;
+    border-radius: 50%;
+    border: 1px solid rgba(196,129,154,0.15);
+    pointer-events: none;
+    animation: breatheRing 5s ease-in-out infinite;
+  `;
+  const breathe2 = document.createElement('div');
+  breathe2.style.cssText = `
+    position: absolute;
+    bottom: -60px; right: -60px;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    border: 1px solid rgba(196,129,154,0.1);
+    pointer-events: none;
+    animation: breatheRing 5s ease-in-out infinite 0.8s;
+  `;
+  hero.appendChild(breathe);
+  hero.appendChild(breathe2);
+
+  // ── 4. PULL QUOTE text fade-in word by word ───────────────
+  const bq = document.querySelector('.pull-quote blockquote');
+  if (bq) {
+    const words = bq.textContent.split(' ');
+    bq.innerHTML = words.map((w, i) =>
+      `<span style="opacity:0;display:inline-block;transition:opacity 0.4s ease ${0.05 * i}s">${w}&nbsp;</span>`
+    ).join('');
+
+    const quoteObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.querySelectorAll('span').forEach(s => s.style.opacity = '1');
+          quoteObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.6 });
+    quoteObserver.observe(bq);
+  }
+
+  // ── 5. PERSONA CARDS slide in from alternating sides ──────
+  document.querySelectorAll('.persona').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = i % 2 === 0 ? 'translateX(-24px)' : 'translateX(24px)';
+    el.style.transition = `opacity 0.6s ease ${0.15 * i}s, transform 0.6s ease ${0.15 * i}s`;
+
+    const pObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateX(0)';
+          pObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    pObs.observe(el);
+  });
+</script>
+
+<style>
+  @keyframes breatheRing {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50%       { transform: scale(1.08); opacity: 1; }
+  }
+</style>
+</body>
+</html>
